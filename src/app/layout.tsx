@@ -68,6 +68,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
+        {/* Cloudflare AI Assistant */}
+        <script
+          src="https://cdn.cloudflare.ai/assistant.js"
+          async
+          data-account-id="ae23bc612ecaa4ebbca2740eae4b5639"
+        />
       </head>
       <body className="min-h-screen bg-background font-sans antialiased">
         <Layout>{children}</Layout>
