@@ -1,0 +1,11 @@
+# Anti-Illogical
+User-agent: *
+Allow: /
+
+# Disallow private/internal paths
+Disallow: /api/
+Disallow: /_next/
+Disallow: /static/
+
+# Sitemap
+Sitemap: https://anti-illogical.com/sitemap.xml

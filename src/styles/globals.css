@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #0B0D10;
+    --foreground: #F4F2ED;
+    --muted: #A7ADB7;
+    --border: #292D34;
+    --primary-red: #E23B3B;
+    --dark-red: #A82828;
+    --evidence-green: #4FA875;
+    --caution-amber: #C9953D;
+    --neutral-blue: #668AB5;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-near-white font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-narrow {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .container-wide {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-heading {
+    @apply text-3xl sm:text-4xl font-semibold tracking-tight;
+  }
+
+  .section-subheading {
+    @apply text-lg sm:text-xl text-muted-text max-w-3xl;
+  }
+
+  .card {
+    @apply bg-raised-dark border border-border rounded-card p-6 transition-all duration-200 hover:border-primary-red/30;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .badge-implemented { @apply bg-evidence-green/20 text-evidence-green border border-evidence-green/30; }
+  .badge-prototype { @apply bg-neutral-blue/20 text-neutral-blue border border-neutral-blue/30; }
+  .badge-experimental { @apply bg-caution-amber/20 text-caution-amber border border-caution-amber/30; }
+  .badge-architecture { @apply bg-primary-red/20 text-primary-red border border-primary-red/30; }
+  .badge-specification { @apply bg-muted-text/20 text-muted-text border border-muted-text/30; }
+  .badge-working-paper { @apply bg-neutral-blue/20 text-neutral-blue border border-neutral-blue/30; }
+  .badge-research-concept { @apply bg-primary-red/20 text-primary-red border border-primary-red/30; }
+  .badge-emerging { @apply bg-caution-amber/20 text-caution-amber border border-caution-amber/30; }
+  .badge-superseded { @apply bg-muted-text/20 text-muted-text border border-muted-text/30; }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .slash-red {
+    @apply text-primary-red font-medium;
+  }
+
+  .focus-visible-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-red focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+}
