@@ -6,9 +6,10 @@ import { Badge } from "@/components/ui/Badge";
 const researchCards = [
   { title: "Ageometrics / GSR", desc: "Measure what representations preserve and erase", status: "working-paper" },
   { title: "Viral RSI Activations", desc: "Objective persistence, boundary laundering, capability expansion", status: "research-concept" },
+  { title: "Distributed Intent", desc: "The swarm as a unit of risk", status: "research-concept" },
   { title: "Honeyworld Containment", desc: "Deceptive instrumented environments for unsafe AI", status: "research-concept" },
   { title: "SERA", desc: "Software and AI waste as useful work per unit cost", status: "research-concept" },
-  { title: "Cognitive Continuity", desc: "SymID, SessionGlyph, history preservation, provenance", status: "research-concept" },
+  { title: "Cognitive Continuity", desc: "SymID, SessionGlyph, history preservation, provenance", status: "prototype" },
   { title: "Authentication Experiments", desc: "PWDither, ephemeral secrets, human-mediated verification", status: "research-concept" },
 ];
 

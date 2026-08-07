@@ -79,9 +79,6 @@ export default function ThreatsPage() {
             <p className="text-muted-text text-sm italic">
               This section describes defensive risk classes. It intentionally omits activation recipes, exploit-chain mechanics, bypass procedures, persistence methods, target-selection logic, and operational abuse instructions.
             </p>
-            <p className="text-xs text-primary-red/70 mt-2">
-              Matches the Non-Operational Threat Brief's explicit non-operational disclosure boundary.
-            </p>
           </div>
         </div>
       </section>
@@ -116,7 +113,7 @@ export default function ThreatsPage() {
         <div className="container-narrow text-center max-w-3xl mx-auto">
           <h2 id="source-note-heading" className="section-heading mb-4">Source Discipline</h2>
           <p className="text-muted-text leading-relaxed">
-            The threat taxonomy above follows the discipline of the Non-Operational Threat Brief, which explicitly excludes:
+            This taxonomy is deliberately non-operational. It excludes:
           </p>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8 text-left max-w-2xl mx-auto text-sm text-muted-text">
             <li className="flex items-center gap-2"><span className="text-primary-red">✗</span> trigger wording</li>
@@ -128,9 +125,6 @@ export default function ThreatsPage() {
             <li className="flex items-center gap-2"><span className="text-primary-red">✗</span> target-selection logic</li>
             <li className="flex items-center gap-2"><span className="text-primary-red">✗</span> bypass instructions</li>
           </ul>
-          <p className="text-xs text-primary-red/70 mt-6 italic">
-            The website must preserve that boundary. Honeyworld public content should remain architectural and defensive.
-          </p>
         </div>
       </section>
     </div>

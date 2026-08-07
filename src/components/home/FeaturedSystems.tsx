@@ -8,11 +8,11 @@ import { projects } from "@/data/projects";
 
 const featuredProjects = [
   "guardian-intake",
+  "ephux",
   "exomcp",
-  "anti-illogical-audit",
+  "swarm-security",
   "symid",
   "ageometrics",
-  "honeyworld",
 ];
 
 export function FeaturedSystems() {

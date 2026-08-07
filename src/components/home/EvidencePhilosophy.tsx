@@ -12,7 +12,7 @@ export function EvidencePhilosophy() {
             Proof should have edges.
           </h2>
           <p className="section-subheading">
-            Anti-Illogical should publish not merely "PASS," but the full verification boundary.
+            We publish not merely "PASS," but the full verification boundary.
           </p>
         </div>
 

@@ -98,7 +98,7 @@ export function ProjectDetail({ project, evidence }: ProjectDetailProps) {
             <span className="text-primary-red">//</span>
             What It Does Not Prove
           </h2>
-          <p className="text-muted-text mb-4">Mandatory transparency about verification boundaries.</p>
+          <p className="text-muted-text mb-4">What this project does not prove.</p>
           <ul className="space-y-3" role="list">
             {project.limitations.map((item, i) => (
               <li key={i} className="flex items-start gap-3 p-3 bg-raised-dark border border-border rounded-lg">

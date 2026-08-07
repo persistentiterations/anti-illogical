@@ -145,7 +145,7 @@ export default function EvidencePage() {
         <div className="container-narrow text-center max-w-3xl mx-auto">
           <h2 id="evidence-principles-heading" className="section-heading mb-6">Status Vocabulary</h2>
           <p className="text-muted-text mb-10">
-            Every evidence record uses precise status language. Never generic marketing terms.
+            Every evidence record uses precise status language.
           </p>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
@@ -169,7 +169,10 @@ export default function EvidencePage() {
           </div>
 
           <div className="mt-10 p-6 bg-primary-red/5 border border-primary-red/20 rounded-lg">
-            <h3 className="font-semibold text-primary-red mb-3">Never use generic:</h3>
+            <h3 className="font-semibold text-primary-red mb-3">Language policy</h3>
+            <p className="text-muted-text text-sm mb-3">
+              Generic marketing terms do not appear on this site:
+            </p>
             <div className="flex flex-wrap justify-center gap-3 text-sm">
               <span className="bg-background px-3 py-1 border border-border rounded font-mono">"secure"</span>
               <span className="bg-background px-3 py-1 border border-border rounded font-mono">"military-grade"</span>
@@ -177,7 +180,7 @@ export default function EvidencePage() {
               <span className="bg-background px-3 py-1 border border-border rounded font-mono">"guaranteed"</span>
             </div>
             <p className="text-xs text-primary-red/70 mt-3 italic">
-              unless a narrowly defined external standard genuinely supports it.
+              Claims are bounded by the evidence and verification boundary stated for each result.
             </p>
           </div>
         </div>

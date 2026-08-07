@@ -20,6 +20,7 @@ src/
 │   ├── not-found.tsx      # 404 page
 │   ├── stack/             # Protection Stack page
 │   ├── projects/          # Projects index + dynamic project pages
+│   ├── insights/          # Security Insights page
 │   ├── research/          # Research archive
 │   ├── threats/           # Cognitive attack surface taxonomy
 │   ├── evidence/          # Evidence registry with verification boundaries
@@ -37,6 +38,10 @@ src/
 │   └── navigation.ts      # Navigation and footer link config
 └── styles/
     └── globals.css        # Tailwind imports + design tokens
+
+docs/
+├── ANTI_ILLOGICAL_LOCAL_PROJECT_CONCORDANCE.md  # Internal project/source map (not published)
+└── editor-notes/          # Archived internal editor notes removed from public pages
 ```
 
 ## Design System
@@ -181,9 +186,10 @@ type EvidenceRecord = {
 | Route | Description |
 |-------|-------------|
 | `/` | Home page with hero, defense strip, problem, principles, featured systems |
-| `/stack` | Seven-layer protection stack (OBSERVE → PROVE) |
+| `/stack` | Protection stack (OBSERVE → PROVE, incl. DISTRIBUTED INTENT) |
 | `/projects` | Filterable project index |
 | `/projects/[slug]` | Project detail template (evidence, limitations, related) |
+| `/insights` | Security Insights (short analyses from long-form research) |
 | `/research` | Categorized research archive |
 | `/threats` | Cognitive attack surface taxonomy (non-operational) |
 | `/evidence` | Filterable evidence registry with verification boundaries |

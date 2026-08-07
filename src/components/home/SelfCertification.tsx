@@ -32,7 +32,7 @@ export function SelfCertification() {
           </div>
 
           <p className="text-muted-text text-sm italic mb-8">
-            Source basis: Viral RSI threat brief.
+            Threat framing from activation-level behavioral research.
           </p>
 
           <Link 

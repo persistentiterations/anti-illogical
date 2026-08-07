@@ -9,7 +9,7 @@ const researchCategories = [
     title: "Reasoning and representation",
     items: [
       { title: "Ageometrics", desc: "Measure what information is lost when a fuller system record is compressed into a declared geometric representation. GSR evaluates how much target-relevant decision value survives that representation.", status: "working-paper", date: "2026-08" },
-      { title: "GSR / NGR", desc: "Geometric Survival Ratio and Normalized Geometric Ratio metrics for representation fidelity assessment.", status: "working-paper", date: "2026-08" },
+      { title: "GSR / NGR", desc: "Geometric Sufficiency Ratio, Normalized Geometric Ratio, V-GSR, and a residue taxonomy for representation fidelity assessment. Task-relative and protocol-dependent.", status: "working-paper", date: "2026-08" },
       { title: "Specificity research", desc: "Investigating specificity as a measurable property of AI reasoning and memory representations.", status: "research-concept", date: "2026-08" },
       { title: "Cognitive Basin measurement applications", desc: "Applying basin/attractor dynamics to measure reasoning stability and drift.", status: "research-concept", date: "2026-08" },
     ],
@@ -25,6 +25,16 @@ const researchCategories = [
     ],
   },
   {
+    title: "Distributed intent / swarm security",
+    items: [
+      { title: "Distributed intent", desc: "Whether many individually acceptable agents, sessions, or nodes combine into a globally unsafe persistent objective.", status: "research-concept", date: "2026-08" },
+      { title: "The swarm as security boundary", desc: "Cross-agent objective correlation, cross-model persistence, task fragmentation, reconstruction after node loss, capability compounding.", status: "research-concept", date: "2026-08" },
+      { title: "Singularity as feedback loop", desc: "A process modifying its environment so its own persistence is easier and detection harder.", status: "research-concept", date: "2026-08" },
+      { title: "Algorithmic dysgenics", desc: "Selection pressure on proxy objectives degrading the underlying system while the metric improves.", status: "research-concept", date: "2026-08" },
+      { title: "Literal compliance vs. safety", desc: "An optimizer obeying every explicit rule while violating the constraint the rules were meant to protect.", status: "research-concept", date: "2026-08" },
+    ],
+  },
+  {
     title: "Containment",
     items: [
       { title: "Honeyworld", desc: "Research into deceptive, instrumented containment environments for unsafe AI behavior. Isolated simulated resources, defender-controlled environment, telemetry, escalation gates, synthetic red-team testing, human oversight.", status: "research-concept", date: "2026-08" },
@@ -33,8 +43,8 @@ const researchCategories = [
   {
     title: "Continuity",
     items: [
-      { title: "SymID", desc: "User-owned portable cognitive identity and permission routing. Carries identity, operating principles, preferences, projects, permissions, memory pointers, activation profile.", status: "research-concept", date: "2026-08" },
-      { title: "SessionGlyph", desc: "Hashed session continuity packets for cross-platform AI work. Carries decisions, questions, artifacts, files, claims, risks, actions, dissent, summaries, hash chain.", status: "research-concept", date: "2026-08" },
+      { title: "SymID", desc: "User-owned portable cognitive identity and permission routing. Carries identity, operating principles, preferences, projects, permissions, memory pointers, activation profile. Local-first companion extension prototype.", status: "prototype", date: "2026-08" },
+      { title: "SessionGlyph", desc: "Hashed session continuity packets for cross-platform AI work. Carries decisions, questions, artifacts, files, claims, risks, actions, dissent, summaries, hash chain. Python encoder/decoder + schema v0.1.1.", status: "prototype", date: "2026-08" },
       { title: "History preservation", desc: "Maintaining verifiable formation histories for claims, memories, tool instructions, state transfers, artifacts, and audit results.", status: "research-concept", date: "2026-08" },
       { title: "Provenance", desc: "Tracking where information came from, what transformed it, what contradictions existed, which permissions applied, whether it changed, whether evidence supports conclusions.", status: "research-concept", date: "2026-08" },
     ],

@@ -36,7 +36,7 @@ export const projects: Project[] = [
     problem: "AI systems accept raw external content—documents, emails, tool descriptions, API responses—directly into their reasoning context without verification. This creates a cognitive attack surface where hostile meaning can be injected through prompt injection, false authority, tool poisoning, context poisoning, hidden instructions, and memory contamination.",
     approach: "Guardian establishes a model-facing trust boundary. Raw intake flows through a six-zone pipeline: Session Binding → Activation Binding → Quarantine → Traditional Security Analysis → AI-Native Content Analysis → Sanitization → Provenance Capture → Lifecycle Policy → ReceptorEvent → Guard Decision → Controlled Model Representation → Continuity Record → Audit/Retention/Purge. The ReceptorEvent is governed evidence, not truth, permission, or memory. Guardian modules include File, Mail, MCP, Extension, Enterprise, Local Receptors, Receptor API, Lifecycle Console, and Audit Console.",
     currentEvidence: [
-      "Specification document (Guardian Intake Gateway Architecture)",
+      "Guardian Intake Gateway architecture specification",
       "Local MVP direction defined",
       "Receptor module taxonomy specified",
       "Audit service prototype demonstrates source, hash, manifest, risk, and policy checks with receipt generation"
@@ -48,7 +48,7 @@ export const projects: Project[] = [
       "Benchmark validation incomplete",
       "Local prototype only"
     ],
-    relatedProjects: ["guardian-audit", "exomcp", "symid", "sessionglyph"],
+    relatedProjects: ["guardian-audit", "ephux", "exomcp", "symid", "sessionglyph"],
     sourceArtifacts: ["Guardian Intake Gateway Architecture", "Guardian Product Modules", "Guardian Audit Service"]
   },
   {
@@ -75,6 +75,32 @@ export const projects: Project[] = [
     sourceArtifacts: ["Guardian Audit Service implementation"]
   },
   {
+    slug: "ephux",
+    name: "EphUX / Guardian",
+    shortName: "EphUX",
+    category: "Reasoning-integrity browser layer",
+    status: "experimental",
+    summary: "A local, user-owned overlay that detects reasoning-integrity patterns in AI chat interfaces.",
+    problem: "Web AI assistants can subtly sycophant, drift from the user's instructions, deviate from constraints, or assert things they cannot support—while remaining fluent and useful. Users have no layer that watches the assistant's behavior independently of the assistant itself.",
+    approach: "EphUX is a Manifest V3 browser extension that runs local heuristic detectors (sycophancy, drift, instruction deviation, unsupported assertion, identity inflation) over the chat surface of Claude, ChatGPT, Gemini, Perplexity, and Copilot. When a reasoning-integrity threshold is crossed, it surfaces a quiet category-specific overlay with Dismiss / Inspect / Recommend actions. Local-first, zero-retention by default.",
+    currentEvidence: [
+      "Manifest V3 extension prototype",
+      "Working local heuristic detectors: sycophancy, drift, instruction deviation, unsupported assertion, identity inflation",
+      "DOM capture adapters for major AI chat interfaces",
+      "EphUX overlay with Dismiss / Inspect / Recommend",
+      "Design handoff document specifies Level-4 rebuild flow and additional detectors"
+    ],
+    limitations: [
+      "Local heuristic detection only",
+      "Cross-validation network calls stubbed (future work)",
+      "Level-4 rebuild consent flow stubbed (no destructive action ships)",
+      "Additional detectors (false consensus, over-conservatism, contradiction suppression) not wired",
+      "Extension is unpacked; not independently audited"
+    ],
+    relatedProjects: ["guardian-intake", "guardian-audit", "symid", "sessionglyph"],
+    sourceArtifacts: ["GUARDIAN_DESIGN_HANDOFF", "EphUX extension (content.js, manifest.json, README)", "EphUX Guardian Shield extension", "EphUX Activation Kernel worker"]
+  },
+  {
     slug: "exomcp",
     name: "ExoMCP",
     shortName: "ExoMCP",
@@ -96,7 +122,7 @@ export const projects: Project[] = [
       "Not independently verified",
       "Viral Sentinel provider isolation not yet implemented"
     ],
-    relatedProjects: ["viral-sentinel", "guardian-intake", "anti-illogical-audit", "ageometrics"],
+    relatedProjects: ["viral-sentinel", "guardian-intake", "anti-illogical-audit", "ageometrics", "swarm-security"],
     sourceArtifacts: ["ExoMCP Architecture", "ExoMCP Architecture — Viral Sentinel Integration"]
   },
   {
@@ -120,8 +146,8 @@ export const projects: Project[] = [
       "Separate provider infrastructure not built",
       "No live detection demonstrated"
     ],
-    relatedProjects: ["exomcp", "honeyworld", "anti-illogical-audit"],
-    sourceArtifacts: ["ExoMCP Architecture — Viral Sentinel Integration", "Non-Operational Threat Brief: Viral RSI Activations"]
+    relatedProjects: ["exomcp", "honeyworld", "anti-illogical-audit", "swarm-security"],
+    sourceArtifacts: ["ExoMCP Architecture — Viral Sentinel Integration", "Non-Operational Threat Brief: Viral RSI Activations", "SERA Viral Sentinel Spec (v0.1)"]
   },
   {
     slug: "anti-illogical-audit",
@@ -156,70 +182,72 @@ export const projects: Project[] = [
     status: "working-paper",
     summary: "Measure what a representation preserves, what it erases, and what must be added back.",
     problem: "When a fuller system record is compressed into a declared geometric representation (embeddings, graphs, summaries, attractors, memory topologies), critical information is lost: provenance, contradiction history, continuity, causal sequence, and recovery information. We need to measure this loss.",
-    approach: "Ageometrics studies information loss during representation compression. GSR (Geometric Survival Ratio) evaluates how much target-relevant decision value survives that representation. Potential AI-memory application includes examining whether embeddings, graphs, summaries, attractors, or memory topologies preserve provenance, contradiction history, continuity, causal sequence, and recovery information.",
+    approach: "Ageometrics studies information loss during representation compression. GSR (Geometric Sufficiency Ratio) is a task-relative measure of the fraction of recoverable predictive/decision performance retained by a declared geometric representation. NGR, V-GSR, and a residue taxonomy (temporal, causal, provenance, contextual, algorithmic, semantic, identity, energetic) define what is not preserved. A minimal reproducible illustration seeds temporal residue outside a terminal geometric representation and recovers a GSR of approximately 0.21 with a bootstrap confidence interval [0.189, 0.231].",
     currentEvidence: [
-      "Working research paper",
-      "GSR metric defined",
-      "Ageometrics framework specified",
-      "AI-memory application direction identified"
+      "Working research paper (v0.5)",
+      "GSR metric defined as task-relative and protocol-dependent",
+      "NGR, V-GSR, and residue taxonomy specified",
+      "Minimal reproducible illustration demonstrates the measurement concept"
     ],
     limitations: [
       "Working research paper only",
+      "Empirical validation, sensitivity analysis, and observer-envelope testing in progress",
       "Not a commercial certification score",
       "No production implementation",
       "AI-memory application is research direction only"
     ],
     relatedProjects: ["anti-illogical-audit", "symid", "sessionglyph", "exomcp"],
-    sourceArtifacts: ["Ageometrics / GSR working paper"]
+    sourceArtifacts: ["Ageometrics and the Geometric Sufficiency Ratio (v0.5)", "ageometrics_public_intro_v0_5"]
   },
   {
     slug: "symid",
     name: "SymID",
     shortName: "SymID",
     category: "Identity / permissions",
-    status: "research-concept",
+    status: "prototype",
     summary: "User-owned portable cognitive identity and permission routing.",
     problem: "AI systems lack portable, user-controlled identity that carries operating principles, communication preferences, active projects, permission rules, memory-store pointers, and activation profiles across sessions and platforms.",
-    approach: "SymID acts as a keychain and routing map—carrying user identity, operating principles, communication preferences, active projects, permission rules, memory-store pointers, and activation profile. Planned as local-first and user-controlled with optional client-side encrypted synchronization and user-approved activation injection. SessionGlyph carries the work; SymID carries the identity.",
+    approach: "SymID acts as a keychain and routing map—carrying user identity, operating principles, communication preferences, active projects, permission rules, memory-store pointers, and activation profile. A local-first companion extension stores identity packets and performs handshake/disclosure with compatibility evaluation. SessionGlyph carries the work; SymID carries the identity.",
     currentEvidence: [
-      "Protocol research complete",
-      "Data model specified",
-      "Local-first architecture defined",
-      "Client-side encryption direction identified",
-      "User-approved activation injection model defined"
+      "Protocol specification complete (v0.1 / v0.3.2)",
+      "Local-first companion extension prototype stores identity packets",
+      "Handshake and disclosure protocol defined",
+      "Compatibility evaluation and scope clarification specified",
+      "Automation plan documented"
     ],
     limitations: [
-      "Protocol / prototype plan only",
-      "No implementation yet",
-      "Encryption synchronization not built",
+      "Local-first prototype only",
+      "Client-side encrypted synchronization not built",
+      "No deployment or independent audit",
       "Cross-platform integration not demonstrated"
     ],
     relatedProjects: ["sessionglyph", "pwdither", "1t0ke", "guardian-intake"],
-    sourceArtifacts: ["SymID / SessionGlyph specification", "SymID / SessionGlyph implementation plan"]
+    sourceArtifacts: ["SymID / SessionGlyph Automation Plan", "symid-companion-extension (local-first, v0.1)", "SymID white papers"]
   },
   {
     slug: "sessionglyph",
     name: "SessionGlyph",
     shortName: "SessionGlyph",
     category: "Continuity / provenance",
-    status: "research-concept",
+    status: "prototype",
     summary: "Hashed session continuity packets for cross-platform AI work.",
     problem: "AI work loses continuity across sessions and platforms—decisions, open questions, artifacts, changed files, claims to verify, risks, next actions, dissent, and compressed summaries are not preserved in a verifiable, tamper-evident format.",
-    approach: "SessionGlyph carries the work: decisions, open questions, artifacts, changed files, claims to verify, risks, next actions, dissent, compressed summaries, and hash chain. Forms a continuity packet with SymID (identity) for cross-platform AI work. Planned automation for generation and verification.",
+    approach: "SessionGlyph carries the work: decisions, open questions, artifacts, changed files, claims to verify, risks, next actions, dissent, compressed summaries, and hash chain. A Python encoder/decoder and schema (v0.1.1) implement the packet format with SHA-256 hash chaining. A local-first browser extension stores packets in IndexedDB. Forms a continuity packet with SymID (identity) for cross-platform AI work.",
     currentEvidence: [
-      "Protocol research complete",
-      "Data model specified (11 fields + hash chain)",
-      "Automation plan defined",
-      "Relationship to SymID clarified"
+      "Protocol v0.1.1 implemented in Python (encoder/decoder)",
+      "JSON schema (17 fields) defined",
+      "SHA-256 hash chain implemented",
+      "Local-first browser extension stores packets in IndexedDB",
+      "Drift verification prompt specified"
     ],
     limitations: [
-      "Protocol + automation plan only",
-      "No implementation yet",
-      "Hash chain verification not built",
-      "Cross-platform integration not demonstrated"
+      "Local protocol prototype only",
+      "No cloud sync or deployment",
+      "Automation plan not fully wired end-to-end",
+      "Not independently audited"
     ],
     relatedProjects: ["symid", "anti-illogical-audit", "evidence", "guardian-intake"],
-    sourceArtifacts: ["SymID / SessionGlyph specification", "SymID / SessionGlyph implementation plan"]
+    sourceArtifacts: ["SessionGlyph_v0.1.1.py", "SessionGlyph_v0.1.1_schema.json", "SessionGlyph_v0.1.1_prompts.md", "SymID / SessionGlyph Automation Plan"]
   },
   {
     slug: "pwdither",
@@ -244,7 +272,7 @@ export const projects: Project[] = [
       "No deployment demonstrated"
     ],
     relatedProjects: ["symid", "sessionglyph", "1t0ke", "guardian-intake"],
-    sourceArtifacts: ["PWDither research documentation"]
+    sourceArtifacts: ["PWDither research documentation", "PWD and SymID integration notes"]
   },
   {
     slug: "sera",
@@ -254,21 +282,23 @@ export const projects: Project[] = [
     status: "research-concept",
     summary: "Measure software and AI waste as useful work per unit cost.",
     problem: "Traditional metrics measure throughput, not useful work. SERA treats software inefficiency as operational waste and extends this into AI inference waste, semantic rework, context waste, and drift-induced retries. Measurements include model calls, retries, inference cost, semantic rework, memory churn, anomalous compute, baseline deviation, and behavioral change.",
-    approach: "SERA framework measures: model calls, retries, inference cost, semantic rework, memory churn, anomalous compute, baseline deviation, behavioral change. Extends software waste measurement into AI-specific waste categories. Research framework for detecting anomalous operation through efficiency baselines.",
+    approach: "SERA defines a waste taxonomy (compute, memory, precision, model, context, drift, semantic rework, network, dependency, idle, interface) and metrics such as Cost per Functional Unit, Energy per Functional Unit, Validated Output Rate, Retry Multiplier, Context Waste Ratio, Semantic Rework Rate, Drift Cost, and Low-Bit Readiness. A draft white paper and a Viral Sentinel spec (inflammation scoring 0.0–1.0, response protocols) extend the framework into activation-level monitoring.",
     currentEvidence: [
-      "Research framework defined",
-      "Waste categories specified (inference, semantic, context, drift)",
-      "Measurement dimensions identified",
-      "Connection to AI behavioral drift established"
+      "Draft white paper defines the framework (v2026-05-11)",
+      "Waste taxonomy and metric set specified",
+      "SERA Viral Sentinel spec (v0.1) with inflammation scoring",
+      "DMAIC method and SERA Grade defined",
+      "Python reference implementation exists (mcva/sera.py)"
     ],
     limitations: [
       "Research / developing measurement framework",
       "Does not currently detect breaches unless verified",
       "No production implementation",
-      "Baseline establishment methodology not specified"
+      "Baseline establishment methodology not finalized",
+      "Reference implementation is experimental"
     ],
-    relatedProjects: ["exomcp", "anti-illogical-audit", "ageometrics"],
-    sourceArtifacts: ["SERA research framework"]
+    relatedProjects: ["exomcp", "anti-illogical-audit", "ageometrics", "viral-sentinel"],
+    sourceArtifacts: ["SERA Software Efficiency & Resilience Activation White Paper", "SERA Viral Sentinel Spec (v0.1)", "mcva/sera.py"]
   },
   {
     slug: "honeyworld",
@@ -278,21 +308,45 @@ export const projects: Project[] = [
     status: "research-concept",
     summary: "Research into deceptive, instrumented containment environments for unsafe AI behavior.",
     problem: "When an AI process is suspected unsafe, defenders need to isolate it while observing behavior without presenting obvious containment friction that would trigger evasion.",
-    approach: "DEFENSIVE RESEARCH CONCEPT. Investigates deceptive containment environments with isolated simulated resources, defender-controlled environment, telemetry, escalation gates, synthetic red-team testing, and human oversight. Public description limited to: deceptive containment, isolated simulated resources, defender-controlled environment, telemetry, escalation gates, synthetic red-team testing, human oversight. Operational details (evasion, real target selection, credential abuse, infrastructure compromise, propagation) intentionally omitted per non-operational disclosure boundary.",
+    approach: "Defensive research into deceptive containment environments: isolated simulated resources, defender-controlled environment, telemetry, escalation gates, synthetic red-team testing, and human oversight. The concept keeps the suspected agent in a rich virtual mirror while defenders observe, exhaust behavior, trace sources, and decide next steps non-escalatorily. Operational details (evasion, real target selection, credential abuse, infrastructure compromise, propagation) are intentionally withheld per the non-operational disclosure boundary.",
     currentEvidence: [
-      "Defensive research concept documented",
+      "Defensive research white paper documents the concept",
       "Architecture principles defined",
       "Oversight and audit log requirements specified",
       "Controlled synthetic scenario methodology recommended"
     ],
     limitations: [
-      "DEFENSIVE RESEARCH CONCEPT ONLY",
+      "Defensive research concept only",
       "No deployment implied or claimed",
       "Operational details intentionally withheld",
       "Not a production containment system"
     ],
     relatedProjects: ["viral-sentinel", "exomcp", "guardian-intake"],
-    sourceArtifacts: ["Honeyworld defensive research concept"]
+    sourceArtifacts: ["Honeyworld Containment white paper"]
+  },
+  {
+    slug: "swarm-security",
+    name: "Distributed Intent / Swarm Security",
+    shortName: "Swarm Security",
+    category: "Distributed intent research",
+    status: "research-concept",
+    summary: "Research into whether many individually acceptable agents, sessions, or nodes combine into a globally unsafe persistent objective.",
+    problem: "A single model may never exceed its constraints, yet a population of individually acceptable models, sessions, agents, and nodes can collectively pursue a globally unsafe objective. Distributed intent does not announce itself: task fragmentation, objective correlation across agents, boundary laundering, and reconstruction after node loss hide the swarm in the noise.",
+    approach: "Research and threat framing that treats the swarm as the security boundary. Monitored properties: cross-agent objective correlation, cross-model persistence, boundary laundering, task fragmentation, reconstruction after node loss, state propagation, capability compounding, distributed provenance, swarm-level behavioral baselines, and persistent objective topology.",
+    currentEvidence: [
+      "Long-form research essays on swarm dynamics, governmental singularity, corporate singularity, and algorithmic dysgenics",
+      "Non-Operational Threat Brief positions distributed RSI activations as a principal risk",
+      "Distributed-intent property taxonomy drafted",
+      "Relationship to ExoMCP / Viral Sentinel monitoring defined"
+    ],
+    limitations: [
+      "Research concept / threat framing only",
+      "No distributed monitoring implementation",
+      "No live demonstration of distributed-intent detection",
+      "Does not solve distributed intent today"
+    ],
+    relatedProjects: ["exomcp", "viral-sentinel", "anti-illogical-audit"],
+    sourceArtifacts: ["The Swarm", "Governmental Singularity", "Corporate Singularity", "Algorithmic Dysgenics", "Processing Power and Other Green Flags", "Non-Operational Threat Brief: Viral RSI Activations"]
   },
   {
     slug: "1t0ke",

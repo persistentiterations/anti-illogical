@@ -13,7 +13,6 @@ const layers = [
     detail: "SERA treats software inefficiency as operational waste and extends this into AI inference waste, semantic rework, context waste, and drift-induced retries. Possible measurements: model calls, retries, inference cost, semantic rework, memory churn, anomalous compute, baseline deviation, behavioral change.",
     status: "Research / developing measurement framework",
     statusType: "research-concept",
-    note: "Do NOT claim SERA currently detects breaches unless verified.",
   },
   {
     number: 2,
@@ -62,7 +61,6 @@ const layers = [
       desc: "Ageometrics studies what information is lost when a fuller system record is compressed into a declared geometric representation. GSR evaluates how much target-relevant decision value survives that representation. Potential AI-memory application includes examining whether embeddings, graphs, summaries, attractors, or memory topologies preserve provenance, contradiction history, continuity, causal sequence, and recovery information.",
       status: "Working research paper",
       statusType: "working-paper",
-      note: "Do not advertise GSR as a commercial certification score.",
     },
     auditEngine: {
       desc: "Combined prototype combining specificity/GSR/NGR ideas, governance states, multi-AI audit orchestration, coherence-risk concepts, and prototype composite indices. Source code explicitly calls itself a combined prototype.",
@@ -105,19 +103,17 @@ const layers = [
     },
     status: "Architecture / build-stage project",
     statusType: "architecture",
-    note: "Do not imply production deployment unless externally verified.",
   },
   {
     number: 5,
     title: "AUTHENTICATE",
     purpose: "Preserve identity, provenance, session state, continuity, permissions, and artifact integrity.",
     systems: [
-      { name: "SymID", desc: "Portable identity and permissions carrier. Carries: user identity, operating principles, communication preferences, active projects, permission rules, memory-store pointers, activation profile. Mental model: keychain and routing map.", status: "Protocol / prototype plan", statusType: "research-concept" },
-      { name: "SessionGlyph", desc: "Session continuity packet. Carries: decisions, open questions, artifacts, changed files, claims to verify, risks, next actions, dissent, compressed summaries, hash chain. Mental model: the work.", status: "Protocol + automation plan", statusType: "research-concept" },
+      { name: "SymID", desc: "Portable identity and permissions carrier. Carries: user identity, operating principles, communication preferences, active projects, permission rules, memory-store pointers, activation profile. Mental model: keychain and routing map.", status: "Local-first prototype", statusType: "prototype" },
+      { name: "SessionGlyph", desc: "Session continuity packet. Carries: decisions, open questions, artifacts, changed files, claims to verify, risks, next actions, dissent, compressed summaries, hash chain. Mental model: the work.", status: "Local-first prototype", statusType: "prototype" },
       { name: "PWDither", desc: "Authentication research: ephemeral secrets, user glyph selection, obfuscated verification interfaces, browser/app/NFC concepts. Accessibility concerns noted with haptic/audio alternatives.", status: "Authentication concept / prototype direction", statusType: "research-concept" },
       { name: "1t0ke", desc: "Identity/authentication project within the Anti-Illogical family. Details forthcoming.", status: "Emerging", statusType: "emerging" },
     ],
-    note: "Planned implementation is local-first and user-controlled, with optional client-side encrypted synchronization and user-approved activation injection.",
   },
   {
     number: 6,
@@ -125,9 +121,8 @@ const layers = [
     purpose: "Stop unsafe state from propagating or interacting with trusted systems.",
     primary: "Honeyworld",
     label: "DEFENSIVE RESEARCH CONCEPT",
-    labelNote: "Do not imply deployment.",
     desc: "Investigate deceptive containment environments in which a suspected unsafe AI process can be isolated while defenders observe behavior without presenting obvious containment friction.",
-    publicMayDescribe: [
+    conceptCovers: [
       "deceptive containment",
       "isolated simulated resources",
       "defender-controlled environment",
@@ -136,22 +131,43 @@ const layers = [
       "synthetic red-team testing",
       "human oversight",
     ],
-    doNotPublish: [
+    notPublished: [
       "evasion",
       "real target selection",
       "credential abuse",
       "infrastructure compromise",
       "propagation procedures",
     ],
-    sourceNote: "Source identifies Honeyworld as defensive research, recommends controlled synthetic scenarios, calls for oversight and audit logs.",
     status: "Defensive research concept",
     statusType: "research-concept",
   },
   {
     number: 7,
+    title: "DISTRIBUTED INTENT",
+    purpose: "Treat the aggregate of individually acceptable systems as a unit of risk.",
+    primary: "Swarm Security",
+    desc: "Research into distributed intent: many individually acceptable agents, sessions, or nodes combining into a globally unsafe persistent objective.",
+    monitored: [
+      "Cross-agent objective correlation",
+      "Cross-model persistence",
+      "Boundary laundering",
+      "Task fragmentation",
+      "Reconstruction after node loss",
+      "State propagation",
+      "Capability compounding",
+      "Distributed provenance",
+      "Swarm-level behavioral baselines",
+      "Persistent objective topology",
+    ],
+    relation: "Links to ExoMCP / Viral Sentinel monitoring and to the Security Insights essays on swarm dynamics, singularity feedback loops, and algorithmic dysgenics.",
+    status: "Research concept / threat framing",
+    statusType: "research-concept",
+  },
+  {
+    number: 8,
     title: "PROVE",
     purpose: "Produce evidence showing what happened, what was checked, and where the verification boundary ends.",
-    desc: "This is not one product. It is a suite-wide requirement. Every mature Anti-Illogical component should eventually emit some combination of:",
+    desc: "This is not one product. It is a suite-wide requirement. Every mature Anti-Illogical component is expected to eventually emit some combination of:",
     emits: [
       "receipt ID",
       "case ID",
@@ -228,6 +244,8 @@ function LayerCard({ layer, index }: { layer: typeof layers[0]; index: number })
               {layer.desc && <p className="text-muted-text text-sm">{layer.desc}</p>}
             </div>
           )}
+
+          {layer.detail && <p className="text-muted-text text-sm mb-6 max-w-xl">{layer.detail}</p>}
 
           {layer.flow && (
             <div className="mb-6 flex flex-wrap gap-2" role="list" aria-label={`${layer.title} pipeline flow`}>
@@ -308,7 +326,6 @@ function LayerCard({ layer, index }: { layer: typeof layers[0]; index: number })
               <h4 className="font-semibold text-near-white mb-2">Ageometrics / GSR</h4>
               <p className="text-muted-text text-sm mb-3">{layer.ageometrics.desc}</p>
               <Badge status={layer.ageometrics.statusType}>{layer.ageometrics.status}</Badge>
-              {layer.ageometrics.note && <p className="text-xs text-primary-red/70 mt-2 italic">{layer.ageometrics.note}</p>}
             </div>
           )}
 
@@ -328,9 +345,26 @@ function LayerCard({ layer, index }: { layer: typeof layers[0]; index: number })
                   <li key={i} className="flex items-center gap-2">
                     <span className="text-primary-red/60">→</span>
                     {typeof sys === 'string' ? sys : sys.name}
+                    {typeof sys !== 'string' && sys.status && (
+                      <span className="text-xs text-muted-text/60">— {sys.status}</span>
+                    )}
                   </li>
                 ))}
               </ul>
+            </div>
+          )}
+
+          {layer.monitored && (
+            <div className="mb-6">
+              <h4 className="font-medium text-near-white mb-2">Monitored properties:</h4>
+              <div className="flex flex-wrap gap-2">
+                {layer.monitored.map((prop, i) => (
+                  <span key={i} className="px-2 py-1 bg-background border border-border rounded text-xs font-mono text-muted-text">
+                    {prop}
+                  </span>
+                ))}
+              </div>
+              {layer.relation && <p className="text-xs text-muted-text mt-3">{layer.relation}</p>}
             </div>
           )}
 
@@ -358,11 +392,11 @@ function LayerCard({ layer, index }: { layer: typeof layers[0]; index: number })
             </div>
           )}
 
-          {layer.publicMayDescribe && (
+          {layer.conceptCovers && (
             <div className="mb-6">
-              <h4 className="font-medium text-near-white mb-2">Public page MAY describe:</h4>
+              <h4 className="font-medium text-near-white mb-2">The concept covers:</h4>
               <ul className="space-y-1 text-sm text-muted-text">
-                {layer.publicMayDescribe.map((item, i) => (
+                {layer.conceptCovers.map((item, i) => (
                   <li key={i} className="flex items-center gap-2">
                     <span className="text-evidence-green">✓</span>
                     {item}
@@ -372,11 +406,11 @@ function LayerCard({ layer, index }: { layer: typeof layers[0]; index: number })
             </div>
           )}
 
-          {layer.doNotPublish && (
+          {layer.notPublished && (
             <div className="mb-6">
-              <h4 className="font-medium text-primary-red mb-2">Do NOT publish operational material concerning:</h4>
+              <h4 className="font-medium text-primary-red mb-2">Operational techniques are not published:</h4>
               <ul className="space-y-1 text-sm text-primary-red/70">
-                {layer.doNotPublish.map((item, i) => (
+                {layer.notPublished.map((item, i) => (
                   <li key={i} className="flex items-center gap-2">
                     <span>✗</span>
                     {item}
@@ -391,9 +425,6 @@ function LayerCard({ layer, index }: { layer: typeof layers[0]; index: number })
             {layer.label && <Badge status="research-concept">{layer.label}</Badge>}
             {layer.keyPhrase && <p className="text-xs text-primary-red/70 italic mt-1">{layer.keyPhrase}</p>}
           </div>
-
-          {layer.note && <p className="text-xs text-primary-red/70 italic mt-2">{layer.note}</p>}
-          {layer.sourceNote && <p className="text-xs text-muted-text italic mt-2">{layer.sourceNote}</p>}
         </div>
 
         <div className={`flex-shrink-0 w-full md:w-1/2 ${isEven ? 'md:order-2' : 'md:order-1'}`}>
@@ -483,6 +514,26 @@ function LayerDiagram({ layer }: { layer: typeof layers[0] }) {
             </>
           )}
           {layer.number === 7 && (
+            <> {/* DISTRIBUTED INTENT - swarm of nodes */}
+              <g fill="none" stroke="#292D34" strokeWidth="1">
+                <circle cx="-45" cy="-30" r="14" />
+                <circle cx="10" cy="-45" r="14" />
+                <circle cx="48" cy="-15" r="14" />
+                <circle cx="-30" cy="25" r="14" />
+                <circle cx="35" cy="30" r="14" />
+                <circle cx="-5" cy="5" r="18" />
+              </g>
+              <line x1="-40" y1="-27" x2="-14" y2="-6" stroke="#E23B3B" strokeWidth="1.5" />
+              <line x1="15" y1="-38" x2="-12" y2="-9" stroke="#E23B3B" strokeWidth="1.5" />
+              <line x1="42" y1="-12" x2="10" y2="1" stroke="#E23B3B" strokeWidth="1.5" />
+              <line x1="-26" y1="22" x2="-13" y2="9" stroke="#E23B3B" strokeWidth="1.5" />
+              <line x1="30" y1="27" x2="8" y2="12" stroke="#E23B3B" strokeWidth="1.5" />
+              <circle cx="-5" cy="5" r="7" fill="#E23B3B" />
+              <path d="M-60,55 Q0,45 60,55" stroke="#C9953D" strokeWidth="1.5" fill="none" strokeDasharray="4,3" />
+              <text x="0" y="72" textAnchor="middle" fontSize="7" fill="#C9953D" fontFamily="monospace">DISTRIBUTED OBJECTIVE</text>
+            </>
+          )}
+          {layer.number === 8 && (
             <> {/* PROVE - receipt/hash */}
               <rect x="-50" y="-60" width="100" height="120" fill="#12151A" stroke="#4FA875" strokeWidth="2" rx="4" />
               <rect x="-40" y="-50" width="80" height="10" fill="#4FA875" rx="2" />

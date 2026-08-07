@@ -18,6 +18,9 @@ export default function AboutPage() {
           <p className="text-lg md:text-xl text-muted-text leading-relaxed max-w-3xl mx-auto">
             Anti-Illogical is a developing umbrella for research and engineering centered on reasoning integrity, cognitive attack surfaces, trustworthy intake, continuity, provenance, behavioral monitoring, external verification, and containment.
           </p>
+          <p className="text-sm text-primary-red/80 mt-4 font-mono">
+            A BonAcqui LLC company
+          </p>
         </div>
       </section>
 
