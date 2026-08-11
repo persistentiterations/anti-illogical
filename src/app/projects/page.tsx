@@ -42,6 +42,9 @@ export default function ProjectsPage() {
           <p className="text-lg md:text-xl text-muted-text leading-relaxed">
             One problem. Multiple defensive boundaries.
           </p>
+          <Link href="/articles" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-red hover:text-dark-red transition-colors mt-6">
+            Grounded in the essay library <Slash size="sm" />
+          </Link>
         </div>
       </section>
 

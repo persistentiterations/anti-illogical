@@ -4,6 +4,7 @@ export const navigation = [
   { href: "/projects", label: "Projects" },
   { href: "/insights", label: "Security Insights" },
   { href: "/research", label: "Research" },
+  { href: "/articles", label: "Articles" },
   { href: "/threats", label: "Threats" },
   { href: "/evidence", label: "Evidence" },
   { href: "/about", label: "About" },
@@ -28,6 +29,7 @@ export const footerLinks = {
   resources: [
     { href: "/insights", label: "Security Insights" },
     { href: "/research", label: "Research" },
+    { href: "/articles", label: "Articles" },
     { href: "/threats", label: "Threats" },
     { href: "/evidence", label: "Evidence" },
     { href: "/about", label: "About" },

@@ -172,6 +172,9 @@ export default function InsightsPage() {
             <Link href="/projects/swarm-security" className="inline-flex items-center justify-center px-4 py-2 text-base gap-2 font-medium rounded-lg bg-raised-dark text-near-white border border-border hover:border-primary-red/50 hover:bg-raised-dark/80 transition-all duration-200 focus-visible-ring">
               Distributed Intent Research
             </Link>
+            <Link href="/articles" className="inline-flex items-center justify-center px-4 py-2 text-base gap-2 font-medium rounded-lg bg-raised-dark text-near-white border border-border hover:border-primary-red/50 hover:bg-raised-dark/80 transition-all duration-200 focus-visible-ring">
+              Read the Articles
+            </Link>
           </div>
         </div>
       </section>
