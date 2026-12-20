@@ -48,6 +48,29 @@ export default function ProjectsPage() {
         </div>
       </section>
 
+      <section className="border-b border-border" aria-labelledby="migration-check-card-heading">
+        <div className="container-narrow py-10 md:py-12">
+          <Link href="/migration-check" className="block group">
+            <Card variant="project" className="h-full">
+              <div className="flex flex-col md:flex-row md:items-center gap-6">
+                <div className="flex-1">
+                  <p className="text-xs font-mono tracking-wide text-primary-red mb-2">TOOL · JANUARY 14, 2027</p>
+                  <h2 id="migration-check-card-heading" className="text-xl md:text-2xl font-semibold text-near-white group-hover:text-primary-red transition-colors">
+                    Model Retirement Migration Check
+                  </h2>
+                  <p className="text-muted-text text-sm md:text-base mt-2 max-w-3xl">
+                    Compare a prompt set on a retiring model and its replacement. The receipt reports output diffs, JSON and format breaks, refusal and length shifts, and per-case cost and latency. Every flag carries what that run proves.
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-red group-hover:gap-2 transition-all shrink-0">
+                  Open the check <Slash size="sm" />
+                </span>
+              </div>
+            </Card>
+          </Link>
+        </div>
+      </section>
+
       <section className="py-12 md:py-16" aria-labelledby="projects-filter-heading">
         <div className="container-narrow">
           <div className="flex flex-wrap gap-2 md:gap-3 justify-center mb-12" role="group" aria-label="Filter projects by maturity status">
