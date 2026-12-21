@@ -22,6 +22,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://anti-illogical.com"),
   title: "Anti-Illogical | AI Reasoning Integrity & Cognitive Security",
   description: "Anti-Illogical develops research, tools, and architectures for AI reasoning integrity, zero-trust model intake, behavioral monitoring, continuity, authentication, verification, and containment.",
   keywords: ["AI security", "reasoning integrity", "cognitive security", "prompt injection", "AI safety", "verification", "containment"],
