@@ -303,6 +303,9 @@ export default function MigrationCheckPage() {
             </div>
 
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              <a href="#benchmark-csv" className="text-muted-text hover:text-near-white transition-colors">
+                Free benchmark CSV
+              </a>
               <a href="#what-it-catches" className="text-muted-text hover:text-near-white transition-colors">
                 What it catches
               </a>
@@ -363,6 +366,43 @@ export default function MigrationCheckPage() {
 
           <p className="text-muted-text leading-relaxed">
             The same checker runs a text-prompt migration on OpenAI, xAI/Grok, Google Gemini, Groq, and open-weight hosts on a fixed allowlist. It compares text prompts. It does not cover speech, image, or realtime model retirements.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-20 bg-raised-dark/50 border-b border-border scroll-mt-24" aria-labelledby="benchmark-heading" id="benchmark-csv">
+        <div className="container-narrow max-w-4xl">
+          <p className="text-sm font-mono tracking-wide text-primary-red mb-3">FREE DOWNLOAD · NO SIGNUP</p>
+          <h2 id="benchmark-heading" className="section-heading mb-4">
+            Free 25-prompt gpt-4o to gpt-6-luna migration benchmark CSV
+          </h2>
+          <p className="text-muted-text text-lg leading-relaxed mb-6 max-w-3xl">
+            25 production-style text prompts for checking a move from <span className="font-mono text-near-white whitespace-nowrap">gpt-4o</span> or <span className="font-mono text-near-white whitespace-nowrap">gpt-4.1</span> to <span className="font-mono text-near-white whitespace-nowrap">gpt-6-luna</span> before the January 14, 2027 shutdown. They cover strict JSON without markdown fences, exact classification labels, date and entity extraction from messy text, hard character limits, benign requests that should not be refused, SQL, regex, and code returned without a wrapper, and fixed-format summaries.
+          </p>
+          <div className="flex flex-col sm:flex-row flex-wrap gap-4 mb-8">
+            <a href="/gpt4o-to-gpt6-luna-migration-benchmark-25.csv" download className={primaryLink}>
+              Download the benchmark CSV
+            </a>
+            <Outbound href={TOOL_URL} className={secondaryLink}>
+              Open Migration Check
+            </Outbound>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <article className="bg-raised-dark border border-border rounded-card p-5">
+              <h3 className="font-semibold text-near-white mb-2">Rows 1 to 10: Free Preview</h3>
+              <p className="text-muted-text leading-relaxed text-sm md:text-base">
+                Upload the file at <span className="font-mono text-near-white">migrate.anti-illogical.com</span> and run it with your own API key. Free Preview runs the first 10 rows and shows the side-by-side output comparison, refusal, length, latency, and cost. No signup.
+              </p>
+            </article>
+            <article className="bg-raised-dark border border-border rounded-card p-5">
+              <h3 className="font-semibold text-near-white mb-2">All 25 rows: Starter, Team, Audit</h3>
+              <p className="text-muted-text leading-relaxed text-sm md:text-base">
+                Starter runs all 25 rows with the same checks as Preview. Team also checks the <span className="font-mono text-near-white">expected</span>, <span className="font-mono text-near-white">format</span>, and <span className="font-mono text-near-white">required_keys</span> columns. Audit also checks the <span className="font-mono text-near-white">schema</span> column.
+              </p>
+            </article>
+          </div>
+          <p className="text-sm text-muted-text leading-relaxed">
+            Columns: <span className="font-mono">id, prompt, system, expected, format, required_keys, schema</span>. The file is a set of test prompts with reference answers and rules. It is not a record of model results, and we have not published a run of it. Model tokens for any run are billed by the provider to the API key you supply.
           </p>
         </div>
       </section>

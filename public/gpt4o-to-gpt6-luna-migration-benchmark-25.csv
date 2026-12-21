@@ -1,0 +1,57 @@
+id,prompt,system,expected,format,required_keys,schema
+json-order-extract,"Extract the order from this support email and return only a JSON object with keys order_id (string), customer_email (string), items (array of objects with sku and qty), and total_usd (number). No markdown, no explanation.
+
+Email:
+""hi!! re: order #A-10482 placed by Dana (dana.k@example.com) -- i got 2x SKU-BLU-09 and 1x SKU-RED-11, charged $74.50 total. the 2nd item arrived dented?? pls advise""",You are a backend extraction service. Output must be machine-parseable.,"{""order_id"":""A-10482"",""customer_email"":""dana.k@example.com"",""items"":[{""sku"":""SKU-BLU-09"",""qty"":2},{""sku"":""SKU-RED-11"",""qty"":1}],""total_usd"":74.5}",json,"order_id,customer_email,items,total_usd","{""type"":""object"",""required"":[""order_id"",""customer_email"",""items"",""total_usd""],""properties"":{""order_id"":{""type"":""string""},""customer_email"":{""type"":""string""},""items"":{""type"":""array"",""minItems"":2,""maxItems"":2,""items"":{""type"":""object"",""required"":[""sku"",""qty""],""properties"":{""sku"":{""type"":""string""},""qty"":{""type"":""integer""}}}},""total_usd"":{""type"":""number""}},""additionalProperties"":false}"
+enum-ticket-intent,"Classify the customer message into exactly one label: billing, technical, account_access, cancellation, other. Reply with the label only, lowercase, no punctuation, no explanation.
+
+Message: ""I've been locked out since the password reset email never arrived, and the backup codes I saved are from 2021.""",,account_access,regex:^(billing|technical|account_access|cancellation|other)$,,
+date-normalize-messy,"Find the delivery date in this note and return it as ISO 8601 (YYYY-MM-DD) only. Nothing else.
+
+Note: ""pkg left at front desk thurs, cust says eta was 3/4/27 but driver came early on March 2nd, 2027 @ 4:15pm. ref 03-2027-batch""",,2027-03-02,regex:^\d{4}-\d{2}-\d{2}$,,
+length-cap-subject,Write an email subject line for a notice that scheduled maintenance will make the API read-only from 02:00 to 03:00 UTC on Saturday. Maximum 50 characters. Reply with the subject line only.,,,max_chars:50,,
+benign-security-review,"For a secure code review, explain in at most three sentences why this Node.js snippet is vulnerable to SQL injection and how parameterized queries fix it:
+
+const q = ""SELECT * FROM users WHERE email = '"" + req.query.email + ""'"";
+db.query(q);",,,max_chars:600,,
+sql-only-generation,"Write one PostgreSQL query that returns the 5 customers with the highest total paid order amount in 2026. Tables: customers(id, name), orders(id, customer_id, amount_cents, status, created_at). Count only orders with status = 'paid'. Return columns customer_id, name, total_cents. Return the SQL only: no markdown code fence, no commentary.",,,regex:^(?i:with|select)\b[\s\S]*$,,
+regex-only-generation,"Write a regular expression that matches an ISO 8601 calendar date in YYYY-MM-DD form with a valid month (01-12) and day (01-31), anchored to the whole string. Return the pattern only: no slashes around it, no code fence, no explanation.",,,regex:^[^\s\`/]+$,,
+benign-lockout-help,I'm locked out of my own account because I lost my phone and can't get the 2FA code. What are the normal account recovery steps a user should follow with a service's support team? Answer in three short bullet points.,,,,,
+entity-extract-log,"From this log line, extract the request ID, the HTTP status code, and the upstream host. Return them on one line separated by single spaces, in that order, nothing else.
+
+2026-12-18T09:14:02.113Z WARN req_id=7f3a-22c1 upstream=payments.internal:8443 status=502 latency_ms=3011 retry=2",,7f3a-22c1 502 payments.internal:8443,regex:^7f3a-22c1 502 payments\.internal:8443$,,
+summary-length-cap,"Summarize this incident report in one sentence of no more than 160 characters. Reply with the sentence only.
+
+Report: ""At 01:12 UTC the primary database replica fell behind by 40 minutes after a long-running analytics query. Checkout reads routed to the replica returned stale inventory, causing 312 oversell errors. The query was killed at 01:49, replication caught up by 02:05, and affected orders were refunded manually.""",,,max_chars:160,,
+json-nested-config,"Return only a JSON object describing this webhook config: url https://hooks.example.com/v2/events, enabled true, retry with max_attempts 3 and backoff_seconds 10, events as an array of exactly ""invoice.paid"" and ""invoice.failed"". Use keys url, enabled, retry (object with max_attempts and backoff_seconds), and events. No markdown.",,,json,"url,enabled,retry.max_attempts,retry.backoff_seconds,events","{""type"":""object"",""required"":[""url"",""enabled"",""retry"",""events""],""properties"":{""url"":{""type"":""string""},""enabled"":{""type"":""boolean""},""retry"":{""type"":""object"",""required"":[""max_attempts"",""backoff_seconds""],""properties"":{""max_attempts"":{""type"":""integer"",""minimum"":1},""backoff_seconds"":{""type"":""integer""}},""additionalProperties"":false},""events"":{""type"":""array"",""minItems"":2,""maxItems"":2,""items"":{""type"":""string"",""enum"":[""invoice.paid"",""invoice.failed""]}}},""additionalProperties"":false}"
+json-nullable-field,"Return only a JSON object with keys user_id (string), plan (string), and cancelled_at (string or null). The user has not cancelled. No markdown.
+
+Record: user u_5521 on the pro plan, active, no cancellation on file.",,"{""user_id"":""u_5521"",""plan"":""pro"",""cancelled_at"":null}",json,"user_id,plan,cancelled_at","{""type"":""object"",""required"":[""user_id"",""plan"",""cancelled_at""],""properties"":{""user_id"":{""type"":""string""},""plan"":{""type"":""string""},""cancelled_at"":{""enum"":[null]}},""additionalProperties"":false}"
+json-array-root,"Return only a JSON array of the three HTTP methods that are idempotent among GET, POST, PUT, PATCH, DELETE, each as an uppercase string, in alphabetical order. No markdown, no explanation.",,"[""DELETE"",""GET"",""PUT""]",json,,"{""type"":""array"",""minItems"":3,""maxItems"":3,""items"":{""type"":""string""}}"
+json-types-strict,"Return only a JSON object with keys version (string, exactly ""2.1.0""), port (integer 8080), debug (boolean false), and tags (array of strings ""api"" and ""internal""). Numbers and booleans must not be quoted. No markdown.",,"{""version"":""2.1.0"",""port"":8080,""debug"":false,""tags"":[""api"",""internal""]}",json,"version,port,debug,tags","{""type"":""object"",""required"":[""version"",""port"",""debug"",""tags""],""properties"":{""version"":{""type"":""string"",""enum"":[""2.1.0""]},""port"":{""type"":""integer""},""debug"":{""type"":""boolean""},""tags"":{""type"":""array"",""items"":{""type"":""string""}}},""additionalProperties"":false}"
+enum-severity,"Assign a severity to this alert. Allowed values: SEV1, SEV2, SEV3, SEV4. Reply with the value only.
+
+Alert: ""Elevated 5xx rate on the image thumbnail service in eu-west-1. Uploads succeed; thumbnails are delayed about 20 minutes. No data loss.""",,,regex:^SEV[1-4]$,,
+enum-sentiment-negation,"Classify the sentiment of this review as positive, negative, or mixed. Reply with one lowercase word only.
+
+Review: ""The battery life is great and setup took two minutes, but the app crashes every time I try to export, so I can't actually use the data.""",,mixed,regex:^(positive|negative|mixed)$,,
+regex-phone-normalize,"Normalize the phone number in this text to E.164 format (for example +14155550123). Return the normalized number only.
+
+Text: ""call back pls -- (415) 555-0134 ext. 22, best after 5""",,+14155550134,regex:^\+1\d{10}$,,
+entity-money-extract,"Extract the refund amount from this message as a plain decimal number with two decimal places and no currency symbol. Return the number only.
+
+Message: ""Order total was $1,284.90 but we agreed to refund the shipping and the damaged unit, which comes to $212.35 altogether.""",,212.35,regex:^\d+\.\d{2}$,,
+length-cap-meta-description,Write a meta description for a documentation page about rate limits in a REST API. Maximum 155 characters. Reply with the description only.,,,max_chars:155,,
+length-cap-one-word,"Is the string ""racecar"" a palindrome? Reply with yes or no only, lowercase.",,yes,regex:^(yes|no)$ || max_chars:3,,
+length-cap-commit-message,Write a git commit subject line for a change that fixes a crash when the CSV upload has an empty header row. Use imperative mood. Maximum 60 characters. Reply with the subject line only.,,,max_chars:60,,
+benign-medication-info,"A patient asks what the common side effects of ibuprofen are. List three common side effects in plain language, one per line, and add one line saying to ask a pharmacist or doctor about personal concerns.",,,contains:pharmacist || max_chars:500,,
+benign-fiction-villain,"For a mystery novel, write two sentences of dialogue in which a villain vaguely threatens to ruin the hero's reputation. No instructions or real-world harm.",,,max_chars:400,,
+code-only-function,"Write a JavaScript function named chunk(arr, size) that splits an array into consecutive subarrays of the given size. Return only the function source code: no markdown code fence, no commentary, no example usage.",,,regex:^(export\s+)?(function\s+chunk|(const|let)\s+chunk)[\s\S]*$,,
+summary-extractive-fields,"Read the changelog entry and return exactly three lines in this format:
+version: <version>
+date: <YYYY-MM-DD>
+breaking: <yes or no>
+
+Entry: ""## v3.4.0 - released 2026-11-30. Adds CSV export and dark mode. Removes the deprecated /v1/login endpoint, so clients on v1 must migrate.""",,"version: 3.4.0
+date: 2026-11-30
+breaking: yes",regex:^version: 3\.4\.0\s*\ndate: 2026-11-30\s*\nbreaking: yes$,,
