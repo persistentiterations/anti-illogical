@@ -5,7 +5,7 @@ import { Slash } from "@/components/ui/Slash";
 
 const PAGE_URL = "https://anti-illogical.com/migration-check/";
 const TOOL_URL = "https://migrate.anti-illogical.com";
-const LICENSE_URL = "https://gumroad.com/l/migration-check";
+const LICENSE_URL = "https://bonacquiceo.gumroad.com/l/migration-check";
 const OG_IMAGE = "https://anti-illogical.com/og-migration-check.png";
 const TITLE = "Model Retirement Migration Check | Anti-Illogical";
 const DESCRIPTION =
