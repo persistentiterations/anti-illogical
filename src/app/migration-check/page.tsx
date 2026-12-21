@@ -24,11 +24,11 @@ const secondaryLink =
 
 const tiers = [
   {
-    name: "Preview",
+    name: "Free Preview",
     price: "Free",
     priceAmount: "0",
     rows: "10",
-    includes: "Full checks on screen. Watermarked report, limited to the first 10 rows.",
+    includes: "Side-by-side output comparison, refusal, length, latency, and cost on screen. Watermarked report, limited to the first 10 rows. The expected, format, required_keys, and schema columns are ignored.",
     href: TOOL_URL,
     cta: "Run a preview",
   },
@@ -37,7 +37,7 @@ const tiers = [
     price: "$29",
     priceAmount: "29",
     rows: "50",
-    includes: "Full HTML report, print-to-PDF, and JSON/CSV export.",
+    includes: "Same checks as Free Preview, plus a clean HTML report, print-to-PDF, and JSON/CSV export. The expected, format, required_keys, and schema columns are still ignored.",
     href: LICENSE_URL,
     cta: "Buy Starter",
   },
@@ -46,7 +46,7 @@ const tiers = [
     price: "$49",
     priceAmount: "49",
     rows: "200",
-    includes: "Starter, plus expected outputs, format rules, and required keys.",
+    includes: "Starter, plus checks against expected outputs, format rules, and required keys. JSON Schema checks are ignored until Audit.",
     href: LICENSE_URL,
     cta: "Buy Team",
   },
@@ -388,7 +388,7 @@ export default function MigrationCheckPage() {
             <h3 className="text-xl font-semibold text-near-white mb-4">What you bring</h3>
             <ol className="space-y-4">
               {[
-                "A CSV with one prompt per row. Optional columns: id, system, expected, format, required_keys, and schema.",
+                "A CSV with one prompt per row. Optional columns: id, system, expected, format, required_keys, and schema. The expected, format, and required_keys columns are checked on Team and Audit; schema is checked on Audit.",
                 "The provider and model that is retiring, and the provider and model that replaces it. Format rules accept json, regex, contains, and max_chars.",
                 "Your own API key for each provider you call. Model tokens are billed by that provider to the key you supply.",
                 "Optional shared parameters: temperature, max tokens, and reasoning effort on the replacement.",
@@ -445,7 +445,7 @@ export default function MigrationCheckPage() {
             Pricing
           </h2>
           <p className="section-subheading mb-10">
-            Preview is free and watermarked. A license key from Gumroad raises the row cap and unlocks export for the tier you bought. Sold by BonAcqui LLC.
+            Free Preview is free and watermarked. A license key from Gumroad raises the row cap, unlocks export, and, on Team and Audit, turns on the expected, format, and rule checks for the tier you bought. Sold by BonAcqui LLC.
           </p>
 
           <div className="grid gap-4 md:hidden">
@@ -499,7 +499,7 @@ export default function MigrationCheckPage() {
           </div>
 
           <p className="text-muted-text text-sm leading-relaxed mt-6 max-w-3xl">
-            Model calls are billed by the provider to the key you supply. The license fee is for the checker. Preview runs the checks and watermarks the report at 10 rows. Starter, Team, and Audit unlock the row cap and the export for that tier.
+            Model calls are billed by the provider to the key you supply. The license fee is for the checker. Free Preview and Starter run the side-by-side comparison, refusal, length, latency, and cost checks and ignore the expected, format, required_keys, and schema columns. Free Preview watermarks the report at 10 rows. Team adds expected outputs, format rules, and required keys. Audit adds JSON Schema checks, custom length thresholds, pricing overrides, and a project name.
           </p>
         </div>
       </section>
